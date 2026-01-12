@@ -1,0 +1,53 @@
+/* Sparkle Effect ONLY */
+/* Custom cursor styles removed as per user request */
+
+/* Sparkle Effect ONLY */
+
+/* Background Glow */
+.mouse-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    /* Behind everything */
+    transition: background 0.1s;
+    /* Smooth transition */
+}
+
+/* Sparkle Effect */
+.sparkle {
+    position: fixed;
+    width: 5px;
+    height: 5px;
+    background-color: var(--accent);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 2147483647;
+    /* Ensure it's above everything including tour (20000) and coffee (99999) */
+    animation: sparkle-anim 0.8s forwards;
+}
+
+@keyframes sparkle-anim {
+    0% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(0);
+        opacity: 0;
+    }
+}
+
+/* Light Mode Overrides */
+body.light-mode .mouse-glow {
+    /* Lighter glow for light mode */
+    opacity: 0.6;
+}
+
+body.light-mode .sparkle {
+    /* Sparkles work well in both modes, but can adjust if needed */
+}

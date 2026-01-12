@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reda Essa | .NET Backend Developer & Clean Architecture Specialist</title>
+    <meta name="description"
+        content="Portfolio of Reda Essa, a dedicated .NET Backend Developer specializing in scalable distributed systems, Clean Architecture, and Domain-Driven Design.">
+    <meta name="keywords"
+        content="Reda Essa, .NET Developer, Backend Developer, C#, ASP.NET Core, Clean Architecture, Distributed Systems, Software Engineer Portfolio">
+    <meta name="author" content="Reda Essa">
+    <link rel="canonical" href="https://redaessa7.netlify.app/">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://redaessa7.netlify.app/">
+    <meta property="og:title" content="Reda Essa | .NET Backend Developer">
+    <meta property="og:description"
+        content="Crafting scalable, high-performance distributed systems with Clean Architecture.">
+    <meta property="og:image" content="https://redaessa7.netlify.app/assets/profile.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://redaessa7.netlify.app/">
+    <meta property="twitter:title" content="Reda Essa | .NET Backend Developer">
+    <meta property="twitter:description"
+        content="Crafting scalable, high-performance distributed systems with Clean Architecture.">
+    <meta property="twitter:image" content="https://redaessa7.netlify.app/assets/profile.jpg">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#512bd4">
+    <link rel="manifest" href="manifest.json">
+
+    <link rel="icon" href="assets/icons/favicon.ico" type="image/x-icon">
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Reda Essa",
+      "url": "https://redaessa7.netlify.app/",
+      "image": "https://redaessa7.netlify.app/assets/profile.jpg",
+      "sameAs": [
+        "https://github.com/Redaessa7",
+        "https://www.linkedin.com/in/redaessa7"
+      ],
+      "jobTitle": ".NET Backend Developer",
+      "description": "Junior .NET Backend Developer specializing in scalable systems and Clean Architecture."
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Reda Essa Portfolio",
+      "url": "https://redaessa7.netlify.app/",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": "https://redaessa7.netlify.app/?s={search_term_string}",
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;600&family=Inter:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/2.4.2/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.4.2/uicons-brands/css/uicons-brands.css" />
+    <link rel="stylesheet" href="assets/css/cursor.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="pages/Home/home.css">
+    <link rel="stylesheet" href="pages/Projects/projects.css">
+    <link rel="stylesheet" href="pages/Skills/skills.css">
+    <link rel="stylesheet" href="pages/Experience/experience.css">
+    <link rel="stylesheet" href="pages/About/about.css">
+    <link rel="stylesheet" href="pages/Contact/contact.css">
+</head>
+
+<body>
+    <div class="grid-bg"></div>
+
+    <!-- Professional Onboarding Tour -->
+    <div id="tour-overlay">
+        <div class="tour-container">
+            <!-- Skip Button (Top Right) -->
+            <button class="tour-skip-top" onclick="endTour(true)">Skip</button>
+
+            <!-- Step 1: Welcome -->
+            <div class="tour-slide active" data-step="1">
+                <i class="fi fi-rr-rocket tour-icon"></i>
+                <h1 class="tour-title">Hi, I'm Reda</h1>
+                <p class="tour-desc">.NET Developer specializing in scalable backend systems and clean architecture.</p>
+            </div>
+
+            <!-- Step 2: What I Build -->
+            <div class="tour-slide" data-step="2">
+                <i class="fi fi-rr-code tour-icon"></i>
+                <h2 class="tour-title">What I Build</h2>
+                <p class="tour-desc">High-performance APIs and enterprise solutions using .NET 8, Clean Architecture,
+                    and modern design patterns.</p>
+            </div>
+
+            <!-- Step 3: Let's Connect -->
+            <div class="tour-slide" data-step="3">
+                <i class="fi fi-rr-handshake tour-icon"></i>
+                <h2 class="tour-title">Let's Build Together</h2>
+                <p class="tour-desc">Explore my projects, check out my code, or reach out directly.</p>
+
+                <div class="tour-actions">
+                    <button class="tour-btn primary" onclick="endTour(false, 'projects')">View Projects</button>
+                    <button class="tour-btn secondary" onclick="downloadCV()">Download CV</button>
+                </div>
+
+                <div class="tour-contacts">
+                    <a href="https://www.linkedin.com/in/redaessa7" target="_blank" class="tour-contact-link">
+                        <i class="fi fi-brands-linkedin"></i>
+                    </a>
+                    <a href="https://github.com/Redaessa7" target="_blank" class="tour-contact-link">
+                        <i class="fi fi-brands-github"></i>
+                    </a>
+                    <a href="mailto:contact@redaessa.dev" class="tour-contact-link">
+                        <i class="fi fi-rr-envelope"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Navigation -->
+            <div class="tour-nav">
+                <button class="tour-back" id="tour-back-btn" onclick="prevTourStep()">Back</button>
+                <button class="tour-next" id="tour-next-btn" onclick="nextTourStep()">Next</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app">
+        <!-- Status Bar -->
+        <div class="status-bar">
+            <div class="status-item">USR: <span id="status-user">VISITOR</span></div>
+            <div class="status-item">SYS: <span id="sys-status" style="color:#00ff7f">ONLINE</span></div>
+            <div class="status-item">ARCH: <span style="color:#512bd4">.NET 8.0</span></div>
+            <div class="status-item">LOC: <span class="time-display" style="color:#512bd4">DISTRIBUTED_NODE</span></div>
+        </div>
+
+        <!-- Main Stage -->
+        <main class="stage">
+
+            <!-- Intro Screen -->
+            <div class="intro-screen">
+                <div class="profile-img-container">
+                    <canvas id="intro-canvas"></canvas>
+                </div>
+
+                <div class="greeting-container"
+                    style="min-height: 40px; margin-top:20px; font-family: 'Fira Code'; opacity:0; transition: opacity 0.5s;">
+                    <h2 id="greeting-text"></h2>
+                </div>
+            </div>
+
+
+
+            <!-- Sections Wrapper (Vertical Stack) -->
+            <div class="sections-wrapper">
+                <!-- Page Loader -->
+                <div id="page-loader" class="page-loader">
+                    <div class="loader-content">
+                        <div class="loader-spinner"></div>
+                        <div class="loader-text">INITIALIZING_LINK...</div>
+                    </div>
+                </div>
+                <!-- Dynamic Content Loaded Here -->
+            </div>
+        </main>
+
+        <!-- Templates removed. Content now loaded from /pages directory. -->
+
+
+        <!-- Sidebar Navigation (New) -->
+        <aside class="sidebar-nav">
+            <div class="nav-item-dock" data-target="home" title="Home">
+                <span class="dock-icon"><i class="fi fi-rr-home"></i></span>
+            </div>
+            <div class="nav-item-dock" data-target="projects" title="Projects">
+                <span class="dock-icon"><i class="fi fi-rr-folder-open"></i></span>
+            </div>
+            <div class="nav-item-dock" data-target="skills" title="Skills">
+                <span class="dock-icon"><i class="fi fi-rr-trophy-star"></i></span>
+            </div>
+            <div class="nav-item-dock" data-target="experience" title="Experience">
+                <span class="dock-icon"><i class="fi fi-rr-backpack"></i></span>
+            </div>
+            <div class="nav-item-dock" data-target="about" title="About">
+                <span class="dock-icon"><i class="fi fi-rr-user"></i></span>
+            </div>
+            <div class="nav-item-dock" data-target="contact" title="Contact">
+                <span class="dock-icon"><i class="fi fi-rr-employee-man-alt"></i></span>
+            </div>
+
+            <!-- Floating Integrated Toolbar (Now permanently inside sidebar) -->
+            <div class="sidebar-toolbar">
+                <div class="toolbar-toggle" id="toolbarToggle">
+                    <span class="toggle-icon"><i class="fi fi-rr-settings"></i></span>
+                </div>
+                <div class="toolbar-items" id="toolbarItems">
+                    <div class="toolbar-item" id="modeToggle" title="Toggle UI Mode">
+                        <span class="tool-icon mode-icon"><i class="fi fi-rr-magic-wand"></i></span>
+                        <span class="tool-label">Normal Mode</span>
+                    </div>
+                    <div class="toolbar-item" id="themeToggle" title="Toggle Theme">
+                        <span class="tool-icon theme-icon"><i class="fi fi-rr-moon-stars"></i></span>
+                        <span class="tool-label">Theme</span>
+                    </div>
+                    <div class="toolbar-item" id="infoTool" title="Info">
+                        <span class="tool-icon"><i class="fi fi-rr-user"></i></span>
+                        <span class="tool-label">Info</span>
+                    </div>
+                    <div class="toolbar-item" id="settingsTool" title="Settings">
+                        <span class="tool-icon"><i class="fi fi-rr-refresh"></i></span>
+                        <span class="tool-label">Refresh</span>
+                    </div>
+                    <div class="toolbar-item" id="soundToggle" title="Sound">
+                        <span class="tool-icon"><i class="fi fi-rr-volume"></i></span>
+                        <span class="tool-label">Sound</span>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- CLI Log Output -->
+        <div id="terminal-log"></div>
+
+        <!-- Footer / CLI -->
+        <footer class="cli-bar">
+            <div class="cli-content">
+                <span class="cli-prompt">visitor@portfolio:~$</span>
+                <input type="text" id="cli-input" placeholder="enter command (try 'help')" autocomplete="off">
+            </div>
+        </footer>
+    </div>
+
+
+    <script src="assets/js/cursor.js"></script>
+    <script src="assets/js/nav-effects.js"></script>
+    <script src="script.js"></script>
+    <script src="pages/Home/home.js"></script>
+    <script src="pages/Projects/projects.js"></script>
+    <script src="pages/Skills/skills.js"></script>
+</body>
+
+</html>

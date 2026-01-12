@@ -1,0 +1,206 @@
+/* Page: Experience */
+.experience-container {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    padding-bottom: 40px;
+}
+
+.exp-header {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.section-subtitle {
+    color: var(--text-dim);
+    font-size: 1rem;
+    margin-top: -10px;
+    font-family: var(--font-code);
+    opacity: 0.8;
+}
+
+.timeline-wrapper {
+    position: relative;
+    padding: 10px;
+}
+
+/* Timeline Card */
+.timeline-card {
+    display: flex;
+    gap: 25px;
+    margin-bottom: 20px;
+    position: relative;
+    /* Animation Stagger can be added via JS or simple CSS delay if known */
+}
+
+/* Marker Column */
+.card-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 40px;
+}
+
+.marker-dot {
+    width: 16px;
+    height: 16px;
+    background: var(--bg-color);
+    border: 3px solid var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary-glow);
+    z-index: 2;
+    margin-top: 5px;
+    /* Align with title */
+    transition: all 0.3s;
+}
+
+.timeline-card:hover .marker-dot {
+    background: var(--primary);
+    box-shadow: 0 0 20px var(--primary);
+    transform: scale(1.2);
+}
+
+.marker-line {
+    width: 2px;
+    flex: 1;
+    background: linear-gradient(to bottom, var(--primary), rgba(81, 43, 212, 0.1));
+    margin-top: 10px;
+    margin-bottom: -15px;
+    /* Connect to next */
+    border-radius: 2px;
+}
+
+.timeline-card:last-child .marker-line {
+    display: none;
+}
+
+/* Content Card */
+.card-content {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    border-radius: 16px;
+    padding: 25px;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s;
+}
+
+.timeline-card:hover .card-content {
+    transform: translateX(10px);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* Header Info */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 8px;
+}
+
+.role-title {
+    font-size: 1.3rem;
+    color: #fff;
+    margin: 0;
+}
+
+.period-badge {
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--accent);
+    background: rgba(0, 255, 127, 0.1);
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid rgba(0, 255, 127, 0.2);
+    white-space: nowrap;
+}
+
+.company-info {
+    font-size: 0.95rem;
+    color: #e0e0ff;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 500;
+}
+
+.job-desc {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.job-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.job-tech span {
+    font-size: 0.75rem;
+    color: var(--text-main);
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 10px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .timeline-card {
+        gap: 15px;
+    }
+
+    .card-content {
+        padding: 20px;
+    }
+
+    .role-title {
+        font-size: 1.1rem;
+    }
+
+    .period-badge {
+        font-size: 0.75rem;
+    }
+}
+
+/* Light Mode Overrides */
+body.light-mode .marker-dot {
+    background: var(--bg-color);
+    border-color: var(--primary);
+}
+
+body.light-mode .card-content {
+    background: rgba(0, 0, 0, 0.02);
+    border: 1px solid rgba(0, 0, 0, 0.08);
+}
+
+body.light-mode .timeline-card:hover .card-content {
+    background: rgba(0, 0, 0, 0.05);
+    border-color: rgba(81, 43, 212, 0.3);
+    box-shadow: 0 8px 30px rgba(81, 43, 212, 0.15);
+}
+
+body.light-mode .role-title {
+    color: #1a1a1a;
+}
+
+body.light-mode .company-info {
+    color: #512bd4;
+}
+
+body.light-mode .job-desc {
+    color: #555;
+}
+
+body.light-mode .job-tech span {
+    background: rgba(0, 0, 0, 0.05);
+    color: #1a1a1a;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}

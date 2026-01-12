@@ -1,0 +1,360 @@
+/* Page: About */
+.about-container {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 30px;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    height: 100%;
+    align-items: center;
+    /* Center Vertically if space allows */
+}
+
+/* Common Card Style */
+.about-card {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 24px;
+    padding: 30px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+/* === Identity Card (Left) === */
+.identity-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    height: 100%;
+    /* If we want equal height */
+    max-height: 500px;
+}
+
+.id-profile-box {
+    position: relative;
+    margin-bottom: 20px;
+}
+
+.id-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary), #2a1b5e);
+    padding: 3px;
+    /* Border width */
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 0 20px rgba(81, 43, 212, 0.5);
+}
+
+.avatar-placeholder {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #fff;
+    font-family: var(--font-code);
+}
+
+.id-status-badge {
+    position: absolute;
+    bottom: 5px;
+    right: 5px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 1px solid var(--accent);
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-code);
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    animation: blink 2s infinite;
+}
+
+.id-name {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+    background: var(--title-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.id-role {
+    color: var(--primary);
+    font-family: var(--font-code);
+    font-size: 0.9rem;
+    margin-bottom: 15px;
+}
+
+.id-location {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 30px;
+}
+
+.full-width {
+    width: 100%;
+}
+
+.id-socials {
+    margin-top: 20px;
+    display: flex;
+    gap: 15px;
+    justify-content: center;
+}
+
+.social-link {
+    color: var(--text-dim);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: all 0.3s;
+}
+
+.social-link:hover {
+    background: var(--primary);
+    color: #fff;
+    border-color: var(--primary);
+}
+
+
+/* === Details Card (Right) === */
+.details-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.card-title {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.bio-text {
+    color: var(--text-dim);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    font-size: 1.05rem;
+}
+
+.highlight {
+    color: #fff;
+    font-weight: 600;
+    border-bottom: 1px solid var(--primary);
+}
+
+.sub-title {
+    font-size: 1rem;
+    /* Reduced from 1.1rem */
+    color: #fff;
+    /* Ensure it's readable */
+    margin: 25px 0 15px 0;
+    border-left: 3px solid var(--primary);
+    padding-left: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.tech-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.tech-tag {
+    background: rgba(81, 43, 212, 0.1);
+    border: 1px solid rgba(81, 43, 212, 0.3);
+    color: #e0d0ff;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-family: var(--font-code);
+    transition: all 0.2s;
+}
+
+.tech-tag:hover {
+    background: var(--primary);
+    color: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(81, 43, 212, 0.4);
+}
+
+.stats-ribbon {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-val {
+    display: block;
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #fff;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+}
+
+/* === Responsive === */
+@media (max-width: 968px) {
+    .about-container {
+        grid-template-columns: 1fr;
+        height: auto;
+        padding-bottom: 60px;
+    }
+
+    .identity-card {
+        flex-direction: row;
+        text-align: left;
+        align-items: center;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .id-profile-box {
+        margin-bottom: 0;
+    }
+
+    .id-avatar {
+        width: 80px;
+        height: 80px;
+    }
+
+    .id-info {
+        flex: 1;
+    }
+
+    .id-name {
+        font-size: 1.4rem;
+    }
+
+    .id-actions,
+    .id-socials {
+        display: none;
+        /* Hide extra actions on mobile if tight */
+    }
+
+    /* Stats stack on very small screens? No, grid 3 is fine */
+}
+
+@media (max-width: 600px) {
+    .identity-card {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .id-name {
+        font-size: 1.6rem;
+    }
+
+    .stats-ribbon {
+        padding: 15px 5px;
+    }
+
+    .stat-val {
+        font-size: 1.4rem;
+    }
+}
+
+/* Light Mode Overrides */
+body.light-mode .about-card {
+    background: rgba(255, 255, 255, 0.9);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .avatar-placeholder {
+    background: #f5f5f5;
+    color: #1a1a1a;
+}
+
+body.light-mode .id-name {
+    background: linear-gradient(135deg, #1a1a1a 0%, #512bd4 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+body.light-mode .id-location {
+    color: #555;
+}
+
+body.light-mode .social-link {
+    color: #555;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+body.light-mode .social-link:hover {
+    background: var(--primary);
+    color: #fff;
+}
+
+body.light-mode .card-title {
+    color: #1a1a1a;
+}
+
+body.light-mode .bio-text {
+    color: #555;
+}
+
+body.light-mode .highlight {
+    color: #1a1a1a;
+}
+
+body.light-mode .sub-title {
+    color: #1a1a1a;
+}
+
+body.light-mode .tech-tag {
+    background: rgba(81, 43, 212, 0.1);
+    color: #512bd4;
+}
+
+body.light-mode .stats-ribbon {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+body.light-mode .stat-val {
+    color: #1a1a1a;
+}
+
+body.light-mode .stat-label {
+    color: #555;
+}
